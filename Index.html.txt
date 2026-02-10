@@ -1,0 +1,181 @@
+index.html
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Be My Valentine 💘</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .container {
+      background: white;
+      padding: 35px;
+      border-radius: 25px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+      position: relative;
+      z-index: 2;
+      max-width: 90%;
+    }
+
+    h1 {
+      color: #e60073;
+      margin-bottom: 30px;
+    }
+
+    button {
+      font-size: 20px;
+      padding: 15px 30px;
+      margin: 15px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    #yesBtn {
+      background-color: #ff4d88;
+      color: white;
+    }
+
+    #noBtn {
+      background-color: #ddd;
+      color: #333;
+      position: absolute;
+    }
+
+    #loveMessage {
+      display: none;
+      font-size: 30px;
+      color: #e60073;
+      margin-top: 20px;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      color: rgba(255, 0, 102, 0.7);
+      font-size: 20px;
+      animation: float 6s linear infinite;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(100vh) scale(0.5);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-10vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Will you be my Valentine? 💘</h1>
+
+    <button id="yesBtn">YES</button>
+    <button id="noBtn">NO</button>
+
+    <div id="loveMessage">I love you more than life ❤️</div>
+  </div>
+
+  <!-- Sounds -->
+  <audio id="popSound">
+    <source src="https://www.soundjay.com/buttons/sounds/button-16.mp3">
+  </audio>
+
+  <audio id="successSound">
+    <source src="https://www.soundjay.com/misc/sounds/bell-ringing-05.mp3">
+  </audio>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const loveMessage = document.getElementById("loveMessage");
+    const popSound = document.getElementById("popSound");
+    const successSound = document.getElementById("successSound");
+
+    let scale = 1;
+    let noClickCount = 0;
+
+    const noTexts = [
+      "are you sure?",
+      "baby u sure",
+      "babyyyyyy",
+      "just say yes baby",
+      "baby pleaseeee"
+    ];
+
+    // Place NO button initially
+    function placeNoButton() {
+      const x = Math.random() * (window.innerWidth - 120);
+      const y = Math.random() * (window.innerHeight - 60);
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    placeNoButton();
+
+    noBtn.addEventListener("click", () => {
+      popSound.play();
+
+      // YES grows
+      scale += 0.25;
+      yesBtn.style.transform = `scale(${scale})`;
+
+      // Change NO text
+      if (noClickCount < noTexts.length) {
+        noBtn.textContent = noTexts[noClickCount];
+      } else {
+        noBtn.textContent = "😭";
+      }
+
+      noClickCount++;
+
+      // NO runs away
+      placeNoButton();
+    });
+
+    yesBtn.addEventListener("click", () => {
+      successSound.play();
+      loveMessage.style.display = "block";
+      yesBtn.style.display = "none";
+      noBtn.style.display = "none";
+    });
+
+    // Floating hearts generator
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 20 + 15 + "px";
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }
+
+    setInterval(createHeart, 300);
+  </script>
+
+</body>
+</html>
